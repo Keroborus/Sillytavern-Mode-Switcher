@@ -1,0 +1,11 @@
+{
+    "display_name": "Mode Switcher",
+    "loading_order": 200,
+    "requires": [],
+    "optional": ["connection-manager"],
+    "js": "index.js",
+    "css": "style.css",
+    "author": "You",
+    "version": "1.0.0",
+    "homePage": ""
+}

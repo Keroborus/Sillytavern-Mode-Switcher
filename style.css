@@ -1,0 +1,463 @@
+/* ================= Wand menu entry ================= */
+#ms_wand_item::after {
+    content: attr(data-active);
+    margin-left: auto;
+    padding-left: 8px;
+    opacity: 0.55;
+    font-size: 0.85em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 10em;
+}
+
+/* ================= Mode list (wand / rail) ================= */
+#ms_mode_list {
+    position: fixed;
+    z-index: 30010;
+    width: max-content;
+    min-width: 220px;
+    max-width: min(340px, calc(100vw - 16px));
+    max-height: min(70vh, 520px);
+    overflow-y: auto;
+    padding: 4px;
+    border: 1px solid var(--SmartThemeBorderColor);
+    border-radius: 10px;
+    background-color: var(--SmartThemeBlurTintColor);
+    backdrop-filter: blur(var(--SmartThemeBlurStrength, 10px));
+    box-shadow: 0 6px 24px var(--black50a);
+    color: var(--SmartThemeBodyColor);
+}
+
+#ms_mode_list .ms_list_header {
+    padding: 6px 10px 4px;
+    font-size: 0.78em;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.55;
+}
+
+#ms_mode_list .ms_list_empty {
+    padding: 6px 10px;
+    opacity: 0.7;
+    font-size: 0.9em;
+}
+
+#ms_mode_list .ms_list_item,
+#ms_mode_list .ms_list_footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    outline: none;
+}
+
+#ms_mode_list .ms_list_item:hover,
+#ms_mode_list .ms_list_item:focus-visible,
+#ms_mode_list .ms_list_footer:hover,
+#ms_mode_list .ms_list_footer:focus-visible {
+    background-color: var(--white20a);
+}
+
+#ms_mode_list .ms_list_icon {
+    width: 1.3em;
+    text-align: center;
+    font-size: 1.1em;
+    opacity: 0.85;
+}
+
+#ms_mode_list .ms_list_text {
+    flex: 1;
+    min-width: 0;
+}
+
+#ms_mode_list .ms_list_name {
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#ms_mode_list .ms_list_sub {
+    font-size: 0.8em;
+    opacity: 0.6;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#ms_mode_list .ms_list_mark {
+    opacity: 0.55;
+    font-size: 0.85em;
+}
+
+#ms_mode_list .ms_list_item.ms_active .ms_list_icon,
+#ms_mode_list .ms_list_item.ms_active .ms_list_name,
+#ms_mode_list .ms_list_item.ms_active .ms_list_mark {
+    color: var(--SmartThemeQuoteColor);
+    opacity: 1;
+}
+
+#ms_mode_list .ms_list_footer {
+    margin-top: 4px;
+    border-top: 1px solid var(--SmartThemeBorderColor);
+    border-radius: 0 0 7px 7px;
+    font-size: 0.88em;
+    opacity: 0.75;
+}
+
+/* ================= Settings drawer: cards ================= */
+.mode-switcher-settings .ms_hint {
+    font-size: 0.82em;
+    opacity: 0.65;
+    margin: 6px 2px 2px;
+}
+
+#ms_cards {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.ms_empty {
+    padding: 12px;
+    border: 1px dashed var(--SmartThemeBorderColor);
+    border-radius: 10px;
+    font-size: 0.9em;
+}
+
+.ms_empty div {
+    opacity: 0.7;
+    margin-top: 4px;
+}
+
+.ms_card {
+    padding: 10px 12px;
+    border: 1px solid var(--SmartThemeBorderColor);
+    border-radius: 10px;
+    background-color: var(--black30a);
+}
+
+.ms_card.ms_card_active {
+    border-color: var(--SmartThemeQuoteColor);
+}
+
+.ms_card_head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.ms_card_icon {
+    width: 1.3em;
+    text-align: center;
+    font-size: 1.1em;
+}
+
+.ms_card_active .ms_card_icon {
+    color: var(--SmartThemeQuoteColor);
+}
+
+.ms_card_name {
+    flex: 1;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ms_badge {
+    font-size: 0.75em;
+    padding: 1px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--SmartThemeQuoteColor);
+    color: var(--SmartThemeQuoteColor);
+    white-space: nowrap;
+}
+
+.ms_card_line {
+    font-size: 0.85em;
+    opacity: 0.75;
+    margin-top: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ms_card_line.ms_card_diff {
+    white-space: normal;
+    opacity: 0.6;
+}
+
+.ms_card_actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 8px;
+}
+
+.ms_card_actions .menu_button {
+    margin: 0;
+}
+
+.ms_card_actions .ms_apply {
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    margin-right: auto;
+}
+
+.ms_card_actions .ms_icon_btn {
+    padding: 6px 8px;
+    opacity: 0.75;
+}
+
+.ms_new_button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    margin: 0;
+}
+
+/* ================= Editor window ================= */
+.ms_editor {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+.ms_editor_title {
+    font-size: 1.2em;
+    font-weight: 600;
+}
+
+.ms_editor .ms_field label {
+    display: block;
+    font-size: 0.85em;
+    opacity: 0.75;
+    margin-bottom: 4px;
+}
+
+.ms_editor .text_pole {
+    margin: 0;
+    width: 100%;
+}
+
+.ms_grid2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+}
+
+.ms_icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.ms_icon_tile {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--SmartThemeBorderColor);
+    border-radius: 7px;
+    cursor: pointer;
+    opacity: 0.7;
+}
+
+.ms_icon_tile:hover {
+    opacity: 1;
+}
+
+.ms_icon_tile.ms_selected {
+    opacity: 1;
+    border: 2px solid var(--SmartThemeQuoteColor);
+    color: var(--SmartThemeQuoteColor);
+}
+
+.ms_f_icon_custom {
+    margin-top: 6px !important;
+    max-width: 320px;
+}
+
+.ms_ext_head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.ms_ext_head label {
+    margin: 0 auto 0 0 !important;
+}
+
+.ms_ext_head .ms_f_search {
+    width: 200px !important;
+    flex: 0 1 200px;
+}
+
+.ms_seg {
+    display: inline-flex;
+    border: 1px solid var(--SmartThemeBorderColor);
+    border-radius: 7px;
+    overflow: hidden;
+    flex-shrink: 0;
+    font-size: 0.85em;
+    user-select: none;
+}
+
+.ms_seg span {
+    padding: 3px 10px;
+    cursor: pointer;
+    opacity: 0.6;
+    min-width: 2.2em;
+    text-align: center;
+}
+
+.ms_seg span + span {
+    border-left: 1px solid var(--SmartThemeBorderColor);
+}
+
+.ms_seg span:hover {
+    opacity: 1;
+}
+
+.ms_seg span.ms_on {
+    opacity: 1;
+    background-color: rgba(76, 175, 80, 0.25);
+    color: #7fd483;
+}
+
+.ms_seg span.ms_off {
+    opacity: 1;
+    background-color: rgba(229, 83, 75, 0.25);
+    color: #f08a84;
+}
+
+.ms_seg span.ms_leave {
+    opacity: 1;
+    background-color: var(--white20a);
+}
+
+.ms_ext_list {
+    max-height: 42vh;
+    overflow-y: auto;
+    border: 1px solid var(--SmartThemeBorderColor);
+    border-radius: 8px;
+}
+
+.ms_ext_group {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 4px 10px;
+    font-size: 0.75em;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.8;
+    background-color: var(--SmartThemeBlurTintColor);
+    border-bottom: 1px solid var(--SmartThemeBorderColor);
+}
+
+.ms_ext_row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 5px 10px;
+    border-bottom: 1px solid var(--SmartThemeBorderColor);
+}
+
+.ms_ext_row:last-child {
+    border-bottom: none;
+}
+
+.ms_ext_name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ms_ext_row:not(.ms_ext_set) .ms_ext_name {
+    opacity: 0.7;
+}
+
+.ms_dot {
+    flex: 0 0 auto;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--SmartThemeBorderColor);
+}
+
+.ms_dot.ms_dot_on {
+    background-color: #4caf50;
+}
+
+.ms_ext_empty {
+    padding: 14px;
+    opacity: 0.65;
+    font-size: 0.9em;
+    text-align: center;
+}
+
+.ms_ext_tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 6px;
+    font-size: 0.85em;
+}
+
+.ms_link {
+    cursor: pointer;
+    opacity: 0.75;
+}
+
+.ms_link:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+.ms_summary {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 0.9em;
+    background-color: var(--white20a);
+}
+
+.ms_summary i {
+    margin-top: 3px;
+}
+
+.ms_summary.ms_summary_reload {
+    background-color: rgba(255, 193, 7, 0.15);
+    color: #f3cd6b;
+}
+
+@media (max-width: 600px) {
+    .ms_ext_head .ms_f_search {
+        flex: 1 1 100%;
+        width: 100% !important;
+        order: 3;
+    }
+}
